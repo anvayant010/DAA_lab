@@ -43,8 +43,11 @@ void ipv4(const uint8_t *p, size_t n) {
     int ihl = (p[0] & 0x0F) * 4;
     if (ihl < 20 || (size_t)ihl > n) return;
     char src[INET_ADDRSTRLEN], dst[INET_ADDRSTRLEN];
-    inet_ntop(AF_INET, p + 12, src, sizeof(src));
-    inet_ntop(AF_INET, p + 16, dst, sizeof(dst));
+    in_addr srcAddr, dstAddr;
+    memcpy(&srcAddr, p + 12, sizeof(srcAddr));
+    memcpy(&dstAddr, p + 16, sizeof(dstAddr));
+    inet_ntop(AF_INET, &srcAddr, src, sizeof(src));
+    inet_ntop(AF_INET, &dstAddr, dst, sizeof(dst));
     printf("  [IPv4]\n    Version/IHL  %d / %d bytes\n", p[0] >> 4, ihl);
     printf("    Total length %u\n    Ident        0x%04x\n", be16(p + 2), be16(p + 4));
     printf("    Flags        DF=%d MF=%d  offset=%u\n", (p[6] >> 6) & 1,
