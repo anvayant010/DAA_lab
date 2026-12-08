@@ -1,5 +1,5 @@
-# Experiment 2: Small networks, networking commands, Cisco Packet Tracer
-No C++ code in this experiment. Wireshark is not required. Part B uses Cisco Packet Tracer.
+# Experiment 2(a): Small networks and networking commands
+No C++ code, Wireshark or Packet Tracer here. Part B (Cisco Packet Tracer) is in `README_CiscoPacketTracer.md`.
 
 # Part A - Wired and wireless network of 2 to 4 computers
 
@@ -71,80 +71,3 @@ If wireless clients cannot ping each other, turn off **AP isolation**.
 
 Linux equivalents: `ifconfig` / `ip a`, `traceroute`, `mtr`, `ip neigh`, `ss -tulnp`, `ip route`.
 Take a screenshot of each command's output. `ping`, `tracert`, `nslookup` to websites need internet.
-
-# Part B - Switch and router configuration in Cisco Packet Tracer
-**Goal:** configure a switch and router and assign switch ports to VLANs.
-
-## B1. Build
-1. Place one **2911 router**, one **2960 switch**, four **PCs**.
-2. Cables (Copper Straight-Through): PC0 to Fa0/1, PC1 to Fa0/2, PC2 to Fa0/11, PC3 to Fa0/12, switch **Gig0/1** to router **Gig0/0**.
-3. On each PC: **Desktop > IP Configuration**.
-
-| PC | Switch port | IP | Mask | Gateway |
-|---|---|---|---|---|
-| PC0 | Fa0/1 (VLAN 10) | 10.10.10.11 | 255.255.255.0 | 10.10.10.1 |
-| PC1 | Fa0/2 (VLAN 10) | 10.10.10.12 | 255.255.255.0 | 10.10.10.1 |
-| PC2 | Fa0/11 (VLAN 20) | 10.10.20.11 | 255.255.255.0 | 10.10.20.1 |
-| PC3 | Fa0/12 (VLAN 20) | 10.10.20.12 | 255.255.255.0 | 10.10.20.1 |
-
-## B2. Switch (click switch > CLI tab > press Enter)
-```cisco
-enable
-configure terminal
-hostname SW1
-vlan 10
- name STUDENTS
-vlan 20
- name STAFF
-interface range fa0/1 - 10
- switchport mode access
- switchport access vlan 10
-interface range fa0/11 - 20
- switchport mode access
- switchport access vlan 20
-interface g0/1
- switchport mode trunk
-exit
-! optional port security (switch port assignment)
-interface fa0/1
- switchport mode access
- switchport port-security
- switchport port-security maximum 1
- switchport port-security mac-address sticky
- switchport port-security violation shutdown
-end
-copy running-config startup-config
-```
-
-## B3. Router (router-on-a-stick)
-```cisco
-enable
-configure terminal
-hostname R1
-enable secret class123
-line console 0
- password cisco
- login
-exit
-interface g0/0
- no shutdown
-interface g0/0.10
- encapsulation dot1Q 10
- ip address 10.10.10.1 255.255.255.0
-interface g0/0.20
- encapsulation dot1Q 20
- ip address 10.10.20.1 255.255.255.0
-end
-copy running-config startup-config
-```
-
-## B4. Verify
-| Command | Expect |
-|---|---|
-| `show vlan brief` (switch) | Fa0/1-10 in STUDENTS, Fa0/11-20 in STAFF |
-| `show interfaces trunk` (switch) | Gig0/1 trunking, 802.1q |
-| `show ip interface brief` (router) | g0/0.10 and g0/0.20 up/up |
-| `show port-security` (switch) | Port security enabled |
-| PC0 `ping 10.10.10.12` | Reply (same VLAN) |
-| PC0 `ping 10.10.20.11` | Reply (across VLANs via router; first packet may time out while ARP resolves) |
-Screenshot: topology, both configs, `show vlan brief`, successful pings.
