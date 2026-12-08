@@ -15,9 +15,9 @@ void forwardLookup(const string &host) {
     set<string> seen;
     for (addrinfo *p = res; p; p = p->ai_next) {
         char ip[INET6_ADDRSTRLEN];
-        const void *a = (p->ai_family == AF_INET)
-            ? (const void *)&((sockaddr_in *)p->ai_addr)->sin_addr
-            : (const void *)&((sockaddr_in6 *)p->ai_addr)->sin6_addr;
+        void *a = (p->ai_family == AF_INET)
+            ? (void *)&((sockaddr_in *)p->ai_addr)->sin_addr
+            : (void *)&((sockaddr_in6 *)p->ai_addr)->sin6_addr;
         inet_ntop(p->ai_family, a, ip, sizeof(ip));
         if (seen.insert(ip).second)
             cout << (p->ai_family == AF_INET ? "IPv4: " : "IPv6: ") << ip << endl;
