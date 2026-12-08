@@ -8,6 +8,10 @@
   #include <winsock2.h>
   #include <ws2tcpip.h>
   #include <cstdio>
+  #if defined(_MSC_VER) && !defined(_SSIZE_T_DEFINED)
+  #define _SSIZE_T_DEFINED
+  typedef int ssize_t;
+  #endif
   #define close closesocket
   #define MSG_NOSIGNAL 0
   #define SHUT_RDWR SD_BOTH

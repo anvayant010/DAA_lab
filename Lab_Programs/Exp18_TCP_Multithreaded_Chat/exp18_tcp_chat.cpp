@@ -1,6 +1,6 @@
 // Experiment 18: Multithreaded chat using TCP
-// Server: ./tchat server 9000
-// Client: ./tchat client <ip> 9000 <name>      (type /quit to leave)
+// Server: exp18_tcp_chat.exe server 9000
+// Client: exp18_tcp_chat.exe client <ip> 9000 <name> (type /quit to leave)
 #include "netcompat.h"
 #include <algorithm>
 #include <iostream>

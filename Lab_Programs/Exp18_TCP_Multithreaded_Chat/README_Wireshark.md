@@ -3,7 +3,7 @@ Program: `exp18_tcp_chat.cpp`. The server creates one thread per client and rela
 
 ## Build (Windows, MinGW)
 ```bat
-g++ -std=c++17 exp18_tcp_chat.cpp -o tchat.exe -lws2_32 -pthread
+g++ -std=c++17 exp18_tcp_chat.cpp -o exp18_tcp_chat.exe -lws2_32 -pthread
 ```
 
 Use MinGW-w64 (e.g. from MSYS2, or the one inside Code::Blocks). Choose the *posix* thread model if you are asked. Linux/macOS users: drop `.exe` and `-lws2_32`.
@@ -12,9 +12,9 @@ If the compiler complains about `thread` or `mutex`, install the **posix** threa
 
 ## Run (three Command Prompt windows)
 ```bat
-Window 1 (server):  tchat server 9000
-Window 2 (client):  tchat client 127.0.0.1 9000 Alice
-Window 3 (client):  tchat client 127.0.0.1 9000 Bob
+Window 1 (server):  exp18_tcp_chat.exe server 9000
+Window 2 (client):  exp18_tcp_chat.exe client 127.0.0.1 9000 Alice
+Window 3 (client):  exp18_tcp_chat.exe client 127.0.0.1 9000 Bob
 ```
 Type in a client window and press Enter; the other client sees it. `/quit` leaves the chat. Stop the server with Ctrl+C.
 For two PCs: run the server on PC2 and the clients with PC2's IP.
